@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import Navigation from '@/components/Navigation';
 import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
+import BrandPhilosophy from '@/components/BrandPhilosophy';
 
 const Index = () => {
   return (
@@ -12,6 +13,7 @@ const Index = () => {
       <SmoothScroll>
         <main>
           <Hero />
+          <BrandPhilosophy />
           
           {/* Spacer section for scroll testing */}
           <section className="h-screen bg-background flex items-center justify-center">
