@@ -1,0 +1,122 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ShoppingBag } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  category: 'caps' | 'tees' | 'hoodies';
+  image: string;
+  imageAlt: string;
+  isNew?: boolean;
+  isSoldOut?: boolean;
+}
+
+interface ProductCardProps {
+  product: Product;
+}
+
+const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Image Container */}
+      <div className="relative aspect-[3/4] overflow-hidden bg-card">
+        {/* Primary Image */}
+        <motion.img
+          src={product.image}
+          alt={product.name}
+          className="absolute inset-0 w-full h-full object-cover"
+          animate={{ 
+            opacity: isHovered ? 0 : 1,
+            scale: isHovered ? 1.05 : 1 
+          }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        />
+        
+        {/* Secondary (Hover) Image */}
+        <motion.img
+          src={product.imageAlt}
+          alt={`${product.name} lifestyle`}
+          className="absolute inset-0 w-full h-full object-cover"
+          initial={{ opacity: 0 }}
+          animate={{ 
+            opacity: isHovered ? 1 : 0,
+            scale: isHovered ? 1 : 1.05
+          }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        />
+
+        {/* Badges */}
+        <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
+          {product.isNew && (
+            <span className="text-xs font-semibold uppercase tracking-wider bg-sick text-primary-foreground px-3 py-1">
+              New
+            </span>
+          )}
+          {product.isSoldOut && (
+            <span className="text-xs font-semibold uppercase tracking-wider bg-muted text-muted-foreground px-3 py-1">
+              Sold Out
+            </span>
+          )}
+        </div>
+
+        {/* Quick Add Button - Slides up on hover */}
+        <AnimatePresence>
+          {isHovered && !product.isSoldOut && (
+            <motion.button
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: '100%', opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute bottom-0 left-0 right-0 bg-sick text-primary-foreground py-4 flex items-center justify-center gap-2 font-semibold uppercase tracking-wider text-sm hover:bg-sick-glow transition-colors"
+              data-cursor-hover
+            >
+              <ShoppingBag className="w-4 h-4" />
+              Quick Add
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        {/* Overlay gradient on hover */}
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none"
+          animate={{ opacity: isHovered ? 1 : 0 }}
+          transition={{ duration: 0.3 }}
+        />
+      </div>
+
+      {/* Product Info */}
+      <div className="mt-4 space-y-1">
+        <div className="flex items-center justify-between">
+          <h3 className="font-semibold uppercase tracking-tight text-foreground group-hover:text-sick transition-colors">
+            {product.name}
+          </h3>
+          <span className="text-sm font-medium text-muted-foreground uppercase">
+            {product.category}
+          </span>
+        </div>
+        <p className={cn(
+          "text-lg font-bold",
+          product.isSoldOut ? "text-muted-foreground line-through" : "text-foreground"
+        )}>
+          ${product.price}
+        </p>
+      </div>
+    </motion.div>
+  );
+};
+
+export default ProductCard;

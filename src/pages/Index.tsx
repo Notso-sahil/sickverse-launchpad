@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation';
 import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import BrandPhilosophy from '@/components/BrandPhilosophy';
+import CurrentDrop from '@/components/CurrentDrop';
 
 const Index = () => {
   return (
@@ -14,14 +15,15 @@ const Index = () => {
         <main>
           <Hero />
           <BrandPhilosophy />
+          <CurrentDrop />
           
-          {/* Spacer section for scroll testing */}
-          <section className="h-screen bg-background flex items-center justify-center">
-            <div className="text-center">
-              <p className="text-label text-sick mb-4">Coming Next</p>
-              <h2 className="heading-section">Season Drop</h2>
-              <p className="text-body mt-6 max-w-md mx-auto">
-                The collection continues below. More premium pieces incoming.
+          {/* Spacer section for footer */}
+          <section className="py-24 md:py-32 bg-background border-t border-border">
+            <div className="container mx-auto px-6 text-center">
+              <p className="text-label text-sick mb-4">More Coming Soon</p>
+              <h2 className="heading-section mb-6">Stay Sick</h2>
+              <p className="text-body max-w-md mx-auto">
+                Join the movement. New drops, exclusive access, first dibs.
               </p>
             </div>
           </section>
