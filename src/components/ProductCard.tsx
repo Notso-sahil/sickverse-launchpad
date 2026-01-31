@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useIsMobile } from '@/hooks/use-mobile';
+import MobileProductCarousel from './MobileProductCarousel';
+import { productCardVariants, buttonSlideVariants, transitions } from '@/lib/animations';
 
 export interface Product {
   id: string;
@@ -21,20 +24,90 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const isMobile = useIsMobile();
 
+  // Mobile: Use swipeable carousel
+  if (isMobile) {
+    return (
+      <motion.div
+        layout
+        variants={productCardVariants}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        className="group relative"
+      >
+        {/* Swipeable Image Carousel */}
+        <Link to={`/product/${product.id}`} className="block">
+          <MobileProductCarousel 
+            images={[product.image, product.imageAlt]} 
+            productName={product.name}
+          />
+          
+          {/* Badges */}
+          <div className="absolute top-4 left-4 flex flex-col gap-2 z-10 pointer-events-none">
+            {product.isNew && (
+              <span className="text-xs font-semibold uppercase tracking-wider bg-sick text-primary-foreground px-3 py-1.5">
+                New
+              </span>
+            )}
+            {product.isSoldOut && (
+              <span className="text-xs font-semibold uppercase tracking-wider bg-muted text-muted-foreground px-3 py-1.5">
+                Sold Out
+              </span>
+            )}
+          </div>
+        </Link>
+
+        {/* Quick Add Button - Always visible on mobile */}
+        {!product.isSoldOut && (
+          <button
+            className="mt-3 w-full bg-card border border-border py-4 flex items-center justify-center gap-2 font-semibold uppercase tracking-wider text-sm active:bg-sick active:text-primary-foreground transition-colors touch-manipulation"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            Quick Add
+          </button>
+        )}
+
+        {/* Product Info */}
+        <div className="mt-4 space-y-1">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-semibold uppercase tracking-tight text-foreground text-sm leading-tight">
+              {product.name}
+            </h3>
+            <span className="text-xs font-medium text-muted-foreground uppercase shrink-0">
+              {product.category}
+            </span>
+          </div>
+          <p className={cn(
+            "text-base font-bold",
+            product.isSoldOut ? "text-muted-foreground line-through" : "text-foreground"
+          )}>
+            ${product.price}
+          </p>
+        </div>
+      </motion.div>
+    );
+  }
+
+  // Desktop: Original hover behavior
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      variants={productCardVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
       className="group relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <Link to={`/product/${product.id}`} className="block relative aspect-[3/4] overflow-hidden bg-card" data-cursor-hover>
+      <Link 
+        to={`/product/${product.id}`} 
+        className="block relative aspect-[3/4] overflow-hidden bg-card" 
+        data-cursor-hover
+      >
         {/* Primary Image */}
         <motion.img
           src={product.image}
@@ -44,7 +117,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             opacity: isHovered ? 0 : 1,
             scale: isHovered ? 1.05 : 1 
           }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={transitions.default}
         />
         
         {/* Secondary (Hover) Image */}
@@ -57,7 +130,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             opacity: isHovered ? 1 : 0,
             scale: isHovered ? 1 : 1.05
           }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={transitions.default}
         />
 
         {/* Badges */}
@@ -78,10 +151,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <AnimatePresence>
           {isHovered && !product.isSoldOut && (
             <motion.button
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: '100%', opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              variants={buttonSlideVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
               className="absolute bottom-0 left-0 right-0 bg-sick text-primary-foreground py-4 flex items-center justify-center gap-2 font-semibold uppercase tracking-wider text-sm hover:bg-sick-glow transition-colors"
               data-cursor-hover
             >
@@ -91,10 +164,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
         </AnimatePresence>
 
+        {/* Overlay gradient on hover */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none"
           animate={{ opacity: isHovered ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
+          transition={transitions.fast}
         />
       </Link>
 

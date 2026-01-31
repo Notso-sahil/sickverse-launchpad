@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import ProductCard, { Product } from './ProductCard';
 import { cn } from '@/lib/utils';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { springs, transitions, slideUpVariants } from '@/lib/animations';
 
 // Product images imports
 import hoodie1 from '@/assets/products/hoodie-1.jpg';
@@ -80,62 +82,90 @@ const categories: { label: string; value: Category }[] = [
 
 const CurrentDrop: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<Category>('all');
+  const isMobile = useIsMobile();
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
 
   const filteredProducts = activeCategory === 'all'
     ? products
     : products.filter(p => p.category === activeCategory);
 
   return (
-    <section className="bg-background py-24 md:py-32" id="drop">
-      <div className="container mx-auto px-6">
+    <section 
+      ref={sectionRef}
+      className="bg-background py-16 sm:py-24 md:py-32" 
+      id="drop"
+    >
+      <motion.div 
+        className="container mx-auto px-4 sm:px-6"
+        style={{ opacity }}
+      >
         {/* Section Header */}
         <motion.div
-          className="mb-12 md:mb-16"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="mb-8 sm:mb-12 md:mb-16"
+          variants={slideUpVariants}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="text-label text-sick mb-4 block">Season 01</span>
-          <h2 className="heading-section">Current Drop</h2>
+          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-sick mb-3 sm:mb-4 block">
+            Season 01
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight">
+            Current Drop
+          </h2>
         </motion.div>
 
-        {/* Filter Bar */}
+        {/* Filter Bar - Scrollable on mobile */}
         <motion.div
-          className="flex flex-wrap gap-2 md:gap-4 mb-12"
+          className="mb-8 sm:mb-12 -mx-4 sm:mx-0 px-4 sm:px-0"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={transitions.default}
         >
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setActiveCategory(cat.value)}
-              className={cn(
-                'relative px-6 py-3 text-sm font-semibold uppercase tracking-widest transition-all duration-300',
-                activeCategory === cat.value
-                  ? 'text-primary-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
-              data-cursor-hover
-            >
-              {/* Active background */}
-              {activeCategory === cat.value && (
-                <motion.div
-                  layoutId="activeFilter"
-                  className="absolute inset-0 bg-sick"
-                  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">{cat.label}</span>
-            </button>
-          ))}
+          <div className="flex gap-2 sm:gap-4 overflow-x-auto scrollbar-hide pb-2 sm:pb-0 sm:flex-wrap">
+            {categories.map((cat) => (
+              <button
+                key={cat.value}
+                onClick={() => setActiveCategory(cat.value)}
+                className={cn(
+                  'relative px-5 sm:px-6 py-3 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-widest transition-all duration-300 whitespace-nowrap touch-manipulation',
+                  'min-h-[48px] sm:min-h-0', // Large touch target on mobile
+                  activeCategory === cat.value
+                    ? 'text-primary-foreground'
+                    : 'text-muted-foreground hover:text-foreground active:text-foreground'
+                )}
+                data-cursor-hover
+              >
+                {/* Active background */}
+                {activeCategory === cat.value && (
+                  <motion.div
+                    layoutId="activeFilter"
+                    className="absolute inset-0 bg-sick"
+                    transition={springs.bouncy}
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
+              </button>
+            ))}
+          </div>
         </motion.div>
 
-        {/* Products Grid */}
+        {/* Products Grid - Adaptive columns */}
         <motion.div 
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+          className={cn(
+            "grid gap-4 sm:gap-5 md:gap-6",
+            isMobile 
+              ? "grid-cols-1 xs:grid-cols-2" 
+              : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          )}
           layout
         >
           <AnimatePresence mode="popLayout">
@@ -147,22 +177,28 @@ const CurrentDrop: React.FC = () => {
 
         {/* View All CTA */}
         <motion.div
-          className="mt-16 text-center"
+          className="mt-12 sm:mt-16 text-center"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.6 }}
+          transition={{ delay: 0.4, ...transitions.default }}
         >
           <a
             href="#"
-            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground hover:text-sick transition-colors group"
+            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground hover:text-sick transition-colors group py-3 px-4 -m-3 touch-manipulation"
             data-cursor-hover
           >
             View Full Collection
-            <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+            <motion.span 
+              className="inline-block"
+              whileHover={{ x: 4 }}
+              transition={springs.snappy}
+            >
+              →
+            </motion.span>
           </a>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };
