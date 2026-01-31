@@ -8,6 +8,7 @@ interface MagneticButtonProps {
   variant?: 'primary' | 'secondary' | 'outline';
   size?: 'default' | 'lg' | 'xl';
   onClick?: () => void;
+  disabled?: boolean;
 }
 
 const MagneticButton: React.FC<MagneticButtonProps> = ({
@@ -16,12 +17,13 @@ const MagneticButton: React.FC<MagneticButtonProps> = ({
   variant = 'primary',
   size = 'default',
   onClick,
+  disabled = false,
 }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (!buttonRef.current) return;
+    if (!buttonRef.current || disabled) return;
     
     const rect = buttonRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -53,6 +55,7 @@ const MagneticButton: React.FC<MagneticButtonProps> = ({
     <motion.button
       ref={buttonRef}
       onClick={onClick}
+      disabled={disabled}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
@@ -67,6 +70,7 @@ const MagneticButton: React.FC<MagneticButtonProps> = ({
         'focus:outline-none focus:ring-2 focus:ring-sick focus:ring-offset-2 focus:ring-offset-background',
         variantStyles[variant],
         sizeStyles[size],
+        disabled && 'opacity-50 cursor-not-allowed',
         className
       )}
     >

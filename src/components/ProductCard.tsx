@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -33,7 +34,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-card">
+      <Link to={`/product/${product.id}`} className="block relative aspect-[3/4] overflow-hidden bg-card" data-cursor-hover>
         {/* Primary Image */}
         <motion.img
           src={product.image}
@@ -90,13 +91,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
         </AnimatePresence>
 
-        {/* Overlay gradient on hover */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none"
           animate={{ opacity: isHovered ? 1 : 0 }}
           transition={{ duration: 0.3 }}
         />
-      </div>
+      </Link>
 
       {/* Product Info */}
       <div className="mt-4 space-y-1">
