@@ -5,6 +5,7 @@ import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import BrandPhilosophy from '@/components/BrandPhilosophy';
 import CurrentDrop from '@/components/CurrentDrop';
+import Footer from '@/components/Footer';
 
 const Index = () => {
   return (
@@ -17,8 +18,8 @@ const Index = () => {
           <BrandPhilosophy />
           <CurrentDrop />
           
-          {/* Spacer section for footer */}
-          <section className="py-24 md:py-32 bg-background border-t border-border">
+          {/* Newsletter CTA */}
+          <section id="contact" className="py-24 md:py-32 bg-background border-t border-border">
             <div className="container mx-auto px-6 text-center">
               <p className="text-label text-sick mb-4">More Coming Soon</p>
               <h2 className="heading-section mb-6">Stay Sick</h2>
@@ -28,6 +29,8 @@ const Index = () => {
             </div>
           </section>
         </main>
+        
+        <Footer />
       </SmoothScroll>
     </>
   );

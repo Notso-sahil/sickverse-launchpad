@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useCart } from '@/contexts/CartContext';
 import MobileProductCarousel from './MobileProductCarousel';
 import { productCardVariants, buttonSlideVariants, transitions } from '@/lib/animations';
 
@@ -24,8 +25,25 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
   const isMobile = useIsMobile();
+  const { addItem, isLoading } = useCart();
 
+  const handleQuickAdd = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (product.isSoldOut) return;
+    
+    setIsAdding(true);
+    await addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      size: 'M', // Default size for quick add
+      image: product.image,
+    });
+    setIsAdding(false);
+  };
   // Mobile: Use swipeable carousel
   if (isMobile) {
     return (
@@ -61,12 +79,22 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Quick Add Button - Always visible on mobile */}
         {!product.isSoldOut && (
-          <button
-            className="mt-3 w-full bg-card border border-border py-4 flex items-center justify-center gap-2 font-semibold uppercase tracking-wider text-sm active:bg-sick active:text-primary-foreground transition-colors touch-manipulation"
+          <motion.button
+            onClick={handleQuickAdd}
+            disabled={isAdding}
+            className={cn(
+              "mt-3 w-full bg-card border border-border py-4 flex items-center justify-center gap-2 font-semibold uppercase tracking-wider text-sm transition-colors touch-manipulation",
+              isAdding ? "opacity-70" : "active:bg-sick active:text-primary-foreground"
+            )}
+            whileTap={{ scale: 0.98 }}
           >
-            <ShoppingBag className="w-4 h-4" />
-            Quick Add
-          </button>
+            {isAdding ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <ShoppingBag className="w-4 h-4" />
+            )}
+            {isAdding ? 'Adding...' : 'Quick Add'}
+          </motion.button>
         )}
 
         {/* Product Info */}
@@ -155,11 +183,17 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               initial="hidden"
               animate="visible"
               exit="exit"
+              onClick={handleQuickAdd}
+              disabled={isAdding}
               className="absolute bottom-0 left-0 right-0 bg-sick text-primary-foreground py-4 flex items-center justify-center gap-2 font-semibold uppercase tracking-wider text-sm hover:bg-sick-glow transition-colors"
               data-cursor-hover
             >
-              <ShoppingBag className="w-4 h-4" />
-              Quick Add
+              {isAdding ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <ShoppingBag className="w-4 h-4" />
+              )}
+              {isAdding ? 'Adding...' : 'Quick Add'}
             </motion.button>
           )}
         </AnimatePresence>
