@@ -4,12 +4,13 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { springs, transitions } from '@/lib/animations';
+import { useCart } from '@/contexts/CartContext';
 import MobileMenu from './MobileMenu';
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/#drop', label: 'Drop' },
-  { href: '/#mission', label: 'Mission' },
+  { href: '/about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -17,6 +18,7 @@ const Navigation: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { toggleCart, totalItems } = useCart();
   
   const { scrollY } = useScroll();
   
@@ -113,15 +115,23 @@ const Navigation: React.FC = () => {
             ))}
             
             {/* Cart Icon */}
-            <button 
+            <motion.button 
+              onClick={toggleCart}
               className="relative p-2 text-muted-foreground hover:text-foreground transition-colors group"
               data-cursor-hover
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
               <ShoppingBag className="w-5 h-5" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-sick rounded-full text-[10px] font-bold flex items-center justify-center text-primary-foreground">
-                0
-              </span>
-            </button>
+              <motion.span 
+                key={totalItems}
+                initial={{ scale: 0.5 }}
+                animate={{ scale: 1 }}
+                className="absolute -top-1 -right-1 w-4 h-4 bg-sick rounded-full text-[10px] font-bold flex items-center justify-center text-primary-foreground"
+              >
+                {totalItems}
+              </motion.span>
+            </motion.button>
           </div>
 
           {/* Mobile Menu Button - Large touch target */}

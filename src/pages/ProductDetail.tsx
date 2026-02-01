@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronDown, ShoppingBag, Heart } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ShoppingBag, Heart, Loader2 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
 import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import MagneticButton from '@/components/MagneticButton';
+import { useCart } from '@/contexts/CartContext';
 import { cn } from '@/lib/utils';
 
 // Import product images
@@ -79,9 +81,25 @@ const ProductDetail: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const { addItem } = useCart();
 
   const toggleAccordion = (key: string) => {
     setOpenAccordion(openAccordion === key ? null : key);
+  };
+
+  const handleAddToCart = async () => {
+    if (!selectedSize) return;
+    
+    setIsAdding(true);
+    await addItem({
+      id: mockProduct.id,
+      name: mockProduct.name,
+      price: mockProduct.price,
+      size: selectedSize,
+      image: mockProduct.images[0],
+    });
+    setIsAdding(false);
   };
 
   return (
@@ -243,16 +261,21 @@ const ProductDetail: React.FC = () => {
                 {/* Add to Cart & Wishlist */}
                 <div className="mt-10 flex gap-4">
                   <MagneticButton 
+                    onClick={handleAddToCart}
                     className={cn(
                       "flex-1 py-5 flex items-center justify-center gap-3 font-semibold uppercase tracking-wider text-sm transition-all",
-                      selectedSize 
+                      selectedSize && !isAdding
                         ? "bg-sick text-primary-foreground hover:bg-sick-glow" 
                         : "bg-muted text-muted-foreground cursor-not-allowed"
                     )}
-                    disabled={!selectedSize}
+                    disabled={!selectedSize || isAdding}
                   >
-                    <ShoppingBag className="w-5 h-5" />
-                    {selectedSize ? 'Add to Bag' : 'Select Size'}
+                    {isAdding ? (
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <ShoppingBag className="w-5 h-5" />
+                    )}
+                    {isAdding ? 'Adding...' : selectedSize ? 'Add to Bag' : 'Select Size'}
                   </MagneticButton>
                   
                   <motion.button
@@ -326,6 +349,8 @@ const ProductDetail: React.FC = () => {
           </div>
         </div>
       </main>
+
+      <Footer />
     </SmoothScroll>
   );
 };
