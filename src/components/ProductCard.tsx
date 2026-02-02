@@ -15,6 +15,7 @@ export interface Product {
   category: 'caps' | 'tees' | 'hoodies';
   image: string;
   imageAlt: string;
+  altText?: string;
   isNew?: boolean;
   isSoldOut?: boolean;
 }
@@ -139,7 +140,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Primary Image */}
         <motion.img
           src={product.image}
-          alt={product.name}
+          alt={product.altText || `${product.name} - Sickverse premium streetwear`}
+          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
           animate={{ 
             opacity: isHovered ? 0 : 1,
@@ -151,7 +153,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Secondary (Hover) Image */}
         <motion.img
           src={product.imageAlt}
-          alt={`${product.name} lifestyle`}
+          alt={`${product.name} lifestyle view - Sickverse streetwear`}
+          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
           initial={{ opacity: 0 }}
           animate={{ 

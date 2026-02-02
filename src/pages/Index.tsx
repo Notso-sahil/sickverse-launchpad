@@ -6,10 +6,12 @@ import SmoothScroll from '@/components/SmoothScroll';
 import BrandPhilosophy from '@/components/BrandPhilosophy';
 import CurrentDrop from '@/components/CurrentDrop';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 
 const Index = () => {
   return (
     <>
+      <SEO />
       <CustomCursor />
       <Navigation />
       <SmoothScroll>
