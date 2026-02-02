@@ -77,7 +77,8 @@ const MobileProductCarousel: React.FC<MobileProductCarouselProps> = ({
             >
               <img
                 src={image}
-                alt={`${productName} view ${index + 1}`}
+                alt={`${productName} view ${index + 1} - Sickverse premium streetwear`}
+                loading="lazy"
                 className="w-full h-full object-cover select-none pointer-events-none"
                 draggable={false}
               />

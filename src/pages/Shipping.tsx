@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CustomCursor from '@/components/CustomCursor';
+import SEO from '@/components/SEO';
 
 const Shipping: React.FC = () => {
   const shippingOptions = [
@@ -33,6 +34,10 @@ const Shipping: React.FC = () => {
 
   return (
     <>
+      <SEO 
+        title="Shipping & Returns"
+        description="Free shipping over $150. 14-day hassle-free returns. Worldwide delivery available. Learn about Sickverse shipping options and return policy."
+      />
       <CustomCursor />
       <Navigation />
       

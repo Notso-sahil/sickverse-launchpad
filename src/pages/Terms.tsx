@@ -5,10 +5,15 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CustomCursor from '@/components/CustomCursor';
+import SEO from '@/components/SEO';
 
 const Terms: React.FC = () => {
   return (
     <>
+      <SEO 
+        title="Terms of Service"
+        description="Read the Sickverse Terms of Service including intellectual property rights, order policies, and limitation of liability."
+      />
       <CustomCursor />
       <Navigation />
       

@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation';
 import CustomCursor from '@/components/CustomCursor';
 import { useCart } from '@/contexts/CartContext';
 import { cn } from '@/lib/utils';
+import SEO from '@/components/SEO';
 
 type Step = 'shipping' | 'payment' | 'confirmation';
 
@@ -58,6 +59,7 @@ const Checkout: React.FC = () => {
   if (items.length === 0 && currentStep !== 'confirmation') {
     return (
       <>
+        <SEO title="Checkout" description="Complete your Sickverse order securely." />
         <CustomCursor />
         <Navigation />
         <main className="min-h-screen bg-background pt-32 pb-20">
@@ -74,6 +76,7 @@ const Checkout: React.FC = () => {
 
   return (
     <>
+      <SEO title="Checkout" description="Complete your Sickverse order securely with free shipping over $150." />
       <CustomCursor />
       <Navigation />
       

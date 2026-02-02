@@ -25,6 +25,7 @@ const products: Product[] = [
     category: 'hoodies',
     image: hoodie1,
     imageAlt: hoodie1Alt,
+    altText: 'Sickverse Void Hoodie in black with embroidered logo, oversized streetwear fit',
     isNew: true,
   },
   {
@@ -34,6 +35,7 @@ const products: Product[] = [
     category: 'tees',
     image: tee1,
     imageAlt: tee1Alt,
+    altText: 'Sickverse Essential Tee premium cotton t-shirt with minimalist design',
   },
   {
     id: '3',
@@ -42,6 +44,7 @@ const products: Product[] = [
     category: 'caps',
     image: cap1,
     imageAlt: cap1Alt,
+    altText: 'Sickverse Icon Cap structured snapback with embroidered sick logo',
     isNew: true,
   },
   {
@@ -51,6 +54,7 @@ const products: Product[] = [
     category: 'hoodies',
     image: hoodie2,
     imageAlt: hoodie2Alt,
+    altText: 'Sickverse Storm Hoodie heavyweight cotton with storm graphic print',
   },
   {
     id: '5',
@@ -59,6 +63,7 @@ const products: Product[] = [
     category: 'tees',
     image: tee2,
     imageAlt: tee2Alt,
+    altText: 'Sickverse Core Tee relaxed fit essential streetwear t-shirt',
   },
   {
     id: '6',
@@ -67,6 +72,7 @@ const products: Product[] = [
     category: 'hoodies',
     image: hoodie1,
     imageAlt: hoodie1Alt,
+    altText: 'Sickverse Shadow Hoodie limited edition premium streetwear hoodie',
     isSoldOut: true,
   },
 ];

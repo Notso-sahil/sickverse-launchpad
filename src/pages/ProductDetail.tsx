@@ -9,6 +9,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import MagneticButton from '@/components/MagneticButton';
 import { useCart } from '@/contexts/CartContext';
 import { cn } from '@/lib/utils';
+import SEO from '@/components/SEO';
 
 // Import product images
 import hoodie1 from '@/assets/products/hoodie-1.jpg';
@@ -104,6 +105,16 @@ const ProductDetail: React.FC = () => {
 
   return (
     <SmoothScroll>
+      <SEO 
+        title={mockProduct.name}
+        description={mockProduct.description}
+        type="product"
+        product={{
+          price: mockProduct.price,
+          currency: 'USD',
+          availability: 'in stock',
+        }}
+      />
       <CustomCursor />
       <Navigation />
       
@@ -142,7 +153,8 @@ const ProductDetail: React.FC = () => {
                 >
                   <motion.img
                     src={image}
-                    alt={`${mockProduct.name} view ${index + 1}`}
+                    alt={`${mockProduct.name} view ${index + 1} - Sickverse premium streetwear hoodie`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
                     className="w-full h-full object-cover"
                     whileHover={{ scale: 1.03 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
