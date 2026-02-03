@@ -24,7 +24,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onNavClick }) 
         <>
           {/* Backdrop with blur */}
           <motion.div
-            className="fixed inset-0 z-40 bg-background/90 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-[90] bg-background/90 backdrop-blur-xl md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -34,7 +34,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onNavClick }) 
           
           {/* Full-screen menu */}
           <motion.div
-            className="fixed inset-0 z-40 flex flex-col md:hidden overflow-hidden"
+            className="fixed inset-0 z-[91] flex flex-col md:hidden overflow-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

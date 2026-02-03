@@ -67,10 +67,10 @@ const Navigation: React.FC = () => {
     <>
       <motion.nav
         className={cn(
-          'fixed top-4 left-4 right-4 z-50 rounded-lg transition-all duration-500',
+          'fixed top-4 left-4 right-4 z-[100] rounded-lg transition-all duration-500',
           isScrolled 
-            ? 'bg-background/60 backdrop-blur-xl border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)]' 
-            : 'bg-background/20 backdrop-blur-md border border-border/20'
+            ? 'bg-background/70 backdrop-blur-xl border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.5)]' 
+            : 'bg-background/30 backdrop-blur-lg border border-border/20'
         )}
         style={{ scale: navScale }}
         initial={{ y: -100, opacity: 0 }}

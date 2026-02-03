@@ -19,7 +19,7 @@ const CartDrawer: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-background/60 backdrop-blur-md"
+            className="fixed inset-0 z-[200] bg-background/60 backdrop-blur-md"
             onClick={closeCart}
           />
 
@@ -29,7 +29,7 @@ const CartDrawer: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300, duration: 0.4 }}
-            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-background border-l border-border shadow-2xl flex flex-col"
+            className="fixed right-0 top-0 bottom-0 z-[201] w-full max-w-md bg-background border-l border-border shadow-2xl flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-border">
