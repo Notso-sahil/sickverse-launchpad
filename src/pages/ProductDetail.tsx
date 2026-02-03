@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import MagneticButton from '@/components/MagneticButton';
+import ProductGallery from '@/components/ProductGallery';
 import { useCart } from '@/contexts/CartContext';
 import { cn } from '@/lib/utils';
 import SEO from '@/components/SEO';
@@ -79,7 +80,6 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ title, children, isOpen, 
 const ProductDetail: React.FC = () => {
   const { id } = useParams();
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
-  const [selectedImage, setSelectedImage] = useState(0);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -135,41 +135,17 @@ const ProductDetail: React.FC = () => {
         <div className="container mx-auto px-6 pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             
-            {/* Left: Scrollable Image Gallery */}
-            <div className="space-y-4">
-              {mockProduct.images.map((image, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ 
-                    duration: 0.6, 
-                    delay: index * 0.1,
-                    ease: [0.16, 1, 0.3, 1] 
-                  }}
-                  className="relative aspect-[3/4] overflow-hidden bg-card cursor-pointer"
-                  onClick={() => setSelectedImage(index)}
-                  data-cursor-hover
-                >
-                  <motion.img
-                    src={image}
-                    alt={`${mockProduct.name} view ${index + 1} - Sickverse premium streetwear hoodie`}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    className="w-full h-full object-cover"
-                    whileHover={{ scale: 1.03 }}
-                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                  
-                  {/* Image overlay on hover */}
-                  <motion.div 
-                    className="absolute inset-0 bg-sick/10 pointer-events-none"
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </motion.div>
-              ))}
-            </div>
+            {/* Left: Pro-Level Product Gallery */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <ProductGallery 
+                images={mockProduct.images} 
+                productName={mockProduct.name} 
+              />
+            </motion.div>
 
             {/* Right: Sticky Product Details */}
             <div className="lg:sticky lg:top-28 lg:self-start space-y-8">

@@ -1,27 +1,18 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import React, { useEffect, useRef, useCallback, useState } from 'react';
 
 const CustomCursor: React.FC = () => {
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const requestRef = useRef<number>();
+  const mousePos = useRef({ x: 0, y: 0 });
+  const dotPos = useRef({ x: 0, y: 0 });
+  const ringPos = useRef({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(true);
 
-  // Use motion values for smoother performance
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Spring configurations for different elements
-  const springConfig = { stiffness: 500, damping: 28, mass: 0.5 };
-  const slowSpringConfig = { stiffness: 150, damping: 20, mass: 0.8 };
-
-  const cursorX = useSpring(mouseX, springConfig);
-  const cursorY = useSpring(mouseY, springConfig);
-  
-  const ringX = useSpring(mouseX, slowSpringConfig);
-  const ringY = useSpring(mouseY, slowSpringConfig);
-
-  // Check for touch device
+  // Check for touch device on mount
   useEffect(() => {
     const checkTouch = () => {
       setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
@@ -29,56 +20,84 @@ const CustomCursor: React.FC = () => {
     checkTouch();
   }, []);
 
-  // Memoized event handlers
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    mouseX.set(e.clientX);
-    mouseY.set(e.clientY);
-    setIsVisible(true);
-  }, [mouseX, mouseY]);
+  // RAF-based animation loop for zero-lag cursor
+  const animate = useCallback(() => {
+    // Dot follows cursor with high responsiveness (lerp factor 0.35)
+    dotPos.current.x += (mousePos.current.x - dotPos.current.x) * 0.35;
+    dotPos.current.y += (mousePos.current.y - dotPos.current.y) * 0.35;
+    
+    // Ring follows with more delay (lerp factor 0.15)
+    ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.15;
+    ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.15;
 
-  const handleMouseDown = useCallback(() => setIsClicking(true), []);
-  const handleMouseUp = useCallback(() => setIsClicking(false), []);
-  const handleMouseEnter = useCallback(() => setIsVisible(true), []);
-  const handleMouseLeave = useCallback(() => setIsVisible(false), []);
+    if (dotRef.current) {
+      dotRef.current.style.transform = `translate3d(${dotPos.current.x}px, ${dotPos.current.y}px, 0)`;
+    }
+    
+    if (ringRef.current) {
+      ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
+    }
+
+    requestRef.current = requestAnimationFrame(animate);
+  }, []);
+
+  // Mouse move handler - direct position update
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    mousePos.current.x = e.clientX;
+    mousePos.current.y = e.clientY;
+    if (!isVisible) setIsVisible(true);
+  }, [isVisible]);
 
   useEffect(() => {
     if (isTouchDevice) return;
 
-    // Event handlers for hoverable elements
+    // Start animation loop
+    requestRef.current = requestAnimationFrame(animate);
+
+    // Mouse events
+    const handleMouseDown = () => setIsClicking(true);
+    const handleMouseUp = () => setIsClicking(false);
+    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => setIsVisible(false);
+
+    // Hover detection for interactive elements
     const handleElementHover = () => setIsHovering(true);
     const handleElementLeave = () => setIsHovering(false);
 
     document.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mousedown', handleMouseDown);
-    document.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mouseenter', handleMouseEnter);
-    document.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('mousedown', handleMouseDown, { passive: true });
+    document.addEventListener('mouseup', handleMouseUp, { passive: true });
+    document.addEventListener('mouseenter', handleMouseEnter, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 
-    // Use MutationObserver to handle dynamically added elements
+    // Add hover listeners to interactive elements
     const addHoverListeners = () => {
-      const interactiveElements = document.querySelectorAll('a, button, [data-cursor-hover], input, textarea, select');
-      interactiveElements.forEach((el) => {
+      const selectors = 'a, button, [data-cursor-hover], input, textarea, select, [role="button"]';
+      const elements = document.querySelectorAll(selectors);
+      elements.forEach((el) => {
         el.addEventListener('mouseenter', handleElementHover);
         el.addEventListener('mouseleave', handleElementLeave);
       });
-      return interactiveElements;
+      return elements;
     };
 
     let currentElements = addHoverListeners();
 
+    // MutationObserver for dynamically added elements
     const observer = new MutationObserver(() => {
-      // Clean up old listeners
       currentElements.forEach((el) => {
         el.removeEventListener('mouseenter', handleElementHover);
         el.removeEventListener('mouseleave', handleElementLeave);
       });
-      // Add new listeners
       currentElements = addHoverListeners();
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+      }
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
@@ -92,94 +111,59 @@ const CustomCursor: React.FC = () => {
       
       observer.disconnect();
     };
-  }, [isTouchDevice, handleMouseMove, handleMouseDown, handleMouseUp, handleMouseEnter, handleMouseLeave]);
+  }, [isTouchDevice, animate, handleMouseMove]);
 
   // Don't render on touch devices
   if (isTouchDevice) return null;
 
   return (
     <>
-      {/* Small center dot - always visible, shrinks on hover */}
-      <motion.div
+      {/* Small center dot - GPU accelerated */}
+      <div
+        ref={dotRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999]"
         style={{
-          x: cursorX,
-          y: cursorY,
+          willChange: 'transform',
         }}
       >
-        <motion.div
-          className="w-2 h-2 -ml-1 -mt-1 rounded-full bg-sick"
-          animate={{
-            scale: isHovering ? 0 : isClicking ? 0.5 : 1,
+        <div
+          className="w-2 h-2 -ml-1 -mt-1 rounded-full bg-sick transition-all duration-150 ease-out"
+          style={{
+            transform: isHovering ? 'scale(0)' : isClicking ? 'scale(0.5)' : 'scale(1)',
             opacity: isVisible ? 1 : 0,
           }}
-          transition={{ duration: 0.15, ease: 'easeOut' }}
         />
-      </motion.div>
+      </div>
 
-      {/* Outer ring - follows with slight delay, expands on hover */}
-      <motion.div
+      {/* Outer ring with mix-blend-difference - GPU accelerated */}
+      <div
+        ref={ringRef}
         className="fixed top-0 left-0 pointer-events-none z-[9998]"
         style={{
-          x: ringX,
-          y: ringY,
+          willChange: 'transform',
         }}
       >
-        <motion.div
-          className="rounded-full mix-blend-difference"
-          animate={{
+        <div
+          className="rounded-full mix-blend-difference transition-all duration-300 ease-out"
+          style={{
             width: isHovering ? 80 : 40,
             height: isHovering ? 80 : 40,
             marginLeft: isHovering ? -40 : -20,
             marginTop: isHovering ? -40 : -20,
             backgroundColor: isHovering ? 'hsl(168, 100%, 48%)' : 'transparent',
-            borderWidth: isHovering ? 0 : 1,
-            borderColor: 'hsl(168, 100%, 48%)',
+            border: isHovering ? 'none' : '1px solid hsl(168, 100%, 48%)',
             opacity: isVisible ? (isHovering ? 0.9 : 0.6) : 0,
-            scale: isClicking ? 0.9 : 1,
-          }}
-          transition={{ 
-            duration: 0.3, 
-            ease: [0.16, 1, 0.3, 1],
-            backgroundColor: { duration: 0.2 },
-          }}
-          style={{
-            borderStyle: 'solid',
+            transform: isClicking ? 'scale(0.9)' : 'scale(1)',
           }}
         />
-      </motion.div>
-
-      {/* Magnetic text label for special interactions */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9997]"
-        style={{
-          x: ringX,
-          y: ringY,
-        }}
-      >
-        <motion.div
-          className="flex items-center justify-center text-[10px] font-bold uppercase tracking-wider text-background"
-          animate={{
-            width: isHovering ? 80 : 0,
-            height: isHovering ? 80 : 0,
-            marginLeft: isHovering ? -40 : 0,
-            marginTop: isHovering ? -40 : 0,
-            opacity: isHovering ? 1 : 0,
-          }}
-          transition={{ 
-            duration: 0.3, 
-            ease: [0.16, 1, 0.3, 1],
-            opacity: { delay: isHovering ? 0.1 : 0, duration: 0.2 }
-          }}
-        >
-          {/* Can add dynamic text here based on hovered element */}
-        </motion.div>
-      </motion.div>
+      </div>
 
       {/* Global cursor hide */}
       <style>{`
-        * {
-          cursor: none !important;
+        @media (hover: hover) and (pointer: fine) {
+          * {
+            cursor: none !important;
+          }
         }
       `}</style>
     </>
