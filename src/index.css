@@ -112,6 +112,15 @@
     background: hsl(var(--accent-sick) / 0.3);
     color: hsl(var(--foreground));
   }
+  
+  /* Global cursor hide - only when custom cursor is active (JS loaded) */
+  html.custom-cursor-active {
+    @media (hover: hover) and (pointer: fine) {
+      *, *::before, *::after {
+        cursor: none !important;
+      }
+    }
+  }
 }
 
 @layer components {

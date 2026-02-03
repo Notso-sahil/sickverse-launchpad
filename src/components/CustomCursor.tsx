@@ -1,38 +1,76 @@
-import React, { useEffect, useRef, useCallback, useState } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 
 const CustomCursor: React.FC = () => {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef<number>();
-  const mousePos = useRef({ x: 0, y: 0 });
-  const dotPos = useRef({ x: 0, y: 0 });
-  const ringPos = useRef({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [isClicking, setIsClicking] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(true);
+  
+  // Use refs for all position tracking - NO useState for coordinates
+  const mousePos = useRef({ x: -100, y: -100 });
+  const ringPos = useRef({ x: -100, y: -100 });
+  const isHovering = useRef(false);
+  const isClicking = useRef(false);
+  const isVisible = useRef(false);
+  const isTouchDevice = useRef(true);
 
-  // Check for touch device on mount
-  useEffect(() => {
-    const checkTouch = () => {
-      setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    };
-    checkTouch();
+  // Direct DOM updates for hover/click states - no re-renders
+  const updateCursorState = useCallback(() => {
+    if (!dotRef.current || !ringRef.current) return;
+    
+    const dotInner = dotRef.current.querySelector('.cursor-dot') as HTMLElement;
+    const ringInner = ringRef.current.querySelector('.cursor-ring') as HTMLElement;
+    
+    if (!dotInner || !ringInner) return;
+
+    // Dot state
+    if (isHovering.current) {
+      dotInner.style.transform = 'scale(0)';
+      dotInner.style.opacity = '0';
+    } else if (isClicking.current) {
+      dotInner.style.transform = 'scale(0.5)';
+      dotInner.style.opacity = '1';
+    } else {
+      dotInner.style.transform = 'scale(1)';
+      dotInner.style.opacity = isVisible.current ? '1' : '0';
+    }
+
+    // Ring state - expand 3x on hover
+    if (isHovering.current) {
+      ringInner.style.width = '80px';
+      ringInner.style.height = '80px';
+      ringInner.style.marginLeft = '-40px';
+      ringInner.style.marginTop = '-40px';
+      ringInner.style.backgroundColor = 'hsl(168, 100%, 48%)';
+      ringInner.style.borderColor = 'transparent';
+      ringInner.style.opacity = '0.85';
+    } else {
+      ringInner.style.width = '40px';
+      ringInner.style.height = '40px';
+      ringInner.style.marginLeft = '-20px';
+      ringInner.style.marginTop = '-20px';
+      ringInner.style.backgroundColor = 'transparent';
+      ringInner.style.borderColor = 'hsl(168, 100%, 48%)';
+      ringInner.style.opacity = isVisible.current ? '0.6' : '0';
+    }
+
+    if (isClicking.current && !isHovering.current) {
+      ringInner.style.transform = 'scale(0.85)';
+    } else {
+      ringInner.style.transform = 'scale(1)';
+    }
   }, []);
 
-  // RAF-based animation loop for zero-lag cursor
+  // RAF-based animation loop - updates DOM directly via refs
   const animate = useCallback(() => {
-    // Dot follows cursor with high responsiveness (lerp factor 0.35)
-    dotPos.current.x += (mousePos.current.x - dotPos.current.x) * 0.35;
-    dotPos.current.y += (mousePos.current.y - dotPos.current.y) * 0.35;
-    
-    // Ring follows with more delay (lerp factor 0.15)
-    ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.15;
-    ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.15;
-
+    // Dot follows cursor with 1:1 tracking (zero lag)
     if (dotRef.current) {
-      dotRef.current.style.transform = `translate3d(${dotPos.current.x}px, ${dotPos.current.y}px, 0)`;
+      dotRef.current.style.transform = `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0)`;
     }
+    
+    // Ring follows with spring-like lag (stiffness: 250, damping: 20 equivalent)
+    // Using lerp factor of 0.12 for premium fluid feel
+    ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.12;
+    ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.12;
     
     if (ringRef.current) {
       ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
@@ -41,29 +79,58 @@ const CustomCursor: React.FC = () => {
     requestRef.current = requestAnimationFrame(animate);
   }, []);
 
-  // Mouse move handler - direct position update
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    mousePos.current.x = e.clientX;
-    mousePos.current.y = e.clientY;
-    if (!isVisible) setIsVisible(true);
-  }, [isVisible]);
-
+  // Check for touch device and setup cursor
   useEffect(() => {
-    if (isTouchDevice) return;
+    // Check for touch device
+    isTouchDevice.current = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    if (isTouchDevice.current) return;
 
     // Start animation loop
     requestRef.current = requestAnimationFrame(animate);
 
-    // Mouse events
-    const handleMouseDown = () => setIsClicking(true);
-    const handleMouseUp = () => setIsClicking(false);
-    const handleMouseEnter = () => setIsVisible(true);
-    const handleMouseLeave = () => setIsVisible(false);
+    // Mouse move - direct position update, zero overhead
+    const handleMouseMove = (e: MouseEvent) => {
+      mousePos.current.x = e.clientX;
+      mousePos.current.y = e.clientY;
+      if (!isVisible.current) {
+        isVisible.current = true;
+        updateCursorState();
+      }
+    };
+
+    const handleMouseDown = () => {
+      isClicking.current = true;
+      updateCursorState();
+    };
+    
+    const handleMouseUp = () => {
+      isClicking.current = false;
+      updateCursorState();
+    };
+    
+    const handleMouseEnter = () => {
+      isVisible.current = true;
+      updateCursorState();
+    };
+    
+    const handleMouseLeave = () => {
+      isVisible.current = false;
+      updateCursorState();
+    };
 
     // Hover detection for interactive elements
-    const handleElementHover = () => setIsHovering(true);
-    const handleElementLeave = () => setIsHovering(false);
+    const handleElementHover = () => {
+      isHovering.current = true;
+      updateCursorState();
+    };
+    
+    const handleElementLeave = () => {
+      isHovering.current = false;
+      updateCursorState();
+    };
 
+    // Event listeners with passive flag for performance
     document.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mousedown', handleMouseDown, { passive: true });
     document.addEventListener('mouseup', handleMouseUp, { passive: true });
@@ -72,7 +139,7 @@ const CustomCursor: React.FC = () => {
 
     // Add hover listeners to interactive elements
     const addHoverListeners = () => {
-      const selectors = 'a, button, [data-cursor-hover], input, textarea, select, [role="button"]';
+      const selectors = 'a, button, [data-cursor-hover], input, textarea, select, [role="button"], .product-card, .thumbnail-item';
       const elements = document.querySelectorAll(selectors);
       elements.forEach((el) => {
         el.addEventListener('mouseenter', handleElementHover);
@@ -111,61 +178,73 @@ const CustomCursor: React.FC = () => {
       
       observer.disconnect();
     };
-  }, [isTouchDevice, animate, handleMouseMove]);
+  }, [animate, updateCursorState]);
 
-  // Don't render on touch devices
-  if (isTouchDevice) return null;
+  // Add cursor hide class when JS loaded - must be after other hooks
+  useEffect(() => {
+    // Wait for touch detection
+    const timer = setTimeout(() => {
+      if (!isTouchDevice.current) {
+        document.documentElement.classList.add('custom-cursor-active');
+      }
+    }, 100);
+    
+    return () => {
+      clearTimeout(timer);
+      document.documentElement.classList.remove('custom-cursor-active');
+    };
+  }, []);
+
+  // Don't render on touch devices (but hooks still run)
+  if (typeof window !== 'undefined' && isTouchDevice.current) {
+    return null;
+  }
 
   return (
     <>
-      {/* Small center dot - GPU accelerated */}
+      {/* Small center dot - instant tracking, GPU accelerated */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999]"
         style={{
           willChange: 'transform',
+          transform: 'translate3d(-100px, -100px, 0)',
         }}
       >
         <div
-          className="w-2 h-2 -ml-1 -mt-1 rounded-full bg-sick transition-all duration-150 ease-out"
+          className="cursor-dot w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full bg-white"
           style={{
-            transform: isHovering ? 'scale(0)' : isClicking ? 'scale(0.5)' : 'scale(1)',
-            opacity: isVisible ? 1 : 0,
+            willChange: 'transform, opacity',
+            transition: 'transform 0.15s ease-out, opacity 0.15s ease-out',
+            opacity: 0,
           }}
         />
       </div>
 
-      {/* Outer ring with mix-blend-difference - GPU accelerated */}
+      {/* Outer ring with mix-blend-difference - lag-follow effect */}
       <div
         ref={ringRef}
         className="fixed top-0 left-0 pointer-events-none z-[9998]"
         style={{
           willChange: 'transform',
+          transform: 'translate3d(-100px, -100px, 0)',
         }}
       >
         <div
-          className="rounded-full mix-blend-difference transition-all duration-300 ease-out"
+          className="cursor-ring rounded-full mix-blend-difference"
           style={{
-            width: isHovering ? 80 : 40,
-            height: isHovering ? 80 : 40,
-            marginLeft: isHovering ? -40 : -20,
-            marginTop: isHovering ? -40 : -20,
-            backgroundColor: isHovering ? 'hsl(168, 100%, 48%)' : 'transparent',
-            border: isHovering ? 'none' : '1px solid hsl(168, 100%, 48%)',
-            opacity: isVisible ? (isHovering ? 0.9 : 0.6) : 0,
-            transform: isClicking ? 'scale(0.9)' : 'scale(1)',
+            width: 40,
+            height: 40,
+            marginLeft: -20,
+            marginTop: -20,
+            backgroundColor: 'transparent',
+            border: '1.5px solid hsl(168, 100%, 48%)',
+            willChange: 'width, height, margin, background-color, border-color, transform, opacity',
+            transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), margin 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease-out, border-color 0.3s ease-out, transform 0.15s ease-out, opacity 0.2s ease-out',
+            opacity: 0,
           }}
         />
       </div>
-
-      {/* Global cursor hide */}
-      <style>{`
-        @media (hover: hover) and (pointer: fine) {
-          * {
-            cursor: none !important;
-          }
-        }
-      `}</style>
     </>
   );
 };
