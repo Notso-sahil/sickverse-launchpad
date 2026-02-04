@@ -1,7 +1,6 @@
 import React from 'react';
 import Hero from '@/components/Hero';
 import Navigation from '@/components/Navigation';
-import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import BrandPhilosophy from '@/components/BrandPhilosophy';
 import CurrentDrop from '@/components/CurrentDrop';
@@ -12,7 +11,6 @@ const Index = () => {
   return (
     <>
       <SEO />
-      <CustomCursor />
       <Navigation />
       <SmoothScroll>
         <main>

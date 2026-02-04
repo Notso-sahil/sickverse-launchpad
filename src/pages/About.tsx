@@ -1,7 +1,6 @@
 import React from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import CustomCursor from '@/components/CustomCursor';
 import ManifestoHero from '@/components/about/ManifestoHero';
 import PhilosophySection from '@/components/about/PhilosophySection';
 import DNACarousel from '@/components/about/DNACarousel';
@@ -16,7 +15,6 @@ const About: React.FC = () => {
         title="About | The Manifesto"
         description="Sickverse was born from the rejection of the mundane. We don't follow trends; we create the fever. To 'Be Sick' is to be unapologetically unique."
       />
-      <CustomCursor />
       <Navigation />
       
       <main className="bg-background overflow-hidden">

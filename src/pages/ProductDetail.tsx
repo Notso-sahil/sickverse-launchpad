@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChevronDown, ShoppingBag, Heart, Loader2 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import MagneticButton from '@/components/MagneticButton';
 import ProductGallery from '@/components/ProductGallery';
@@ -115,7 +114,6 @@ const ProductDetail: React.FC = () => {
           availability: 'in stock',
         }}
       />
-      <CustomCursor />
       <Navigation />
       
       <main className="min-h-screen bg-background pt-20">
