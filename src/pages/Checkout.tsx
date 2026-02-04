@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, CreditCard, Lock, Check } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
-import CustomCursor from '@/components/CustomCursor';
 import { useCart } from '@/contexts/CartContext';
 import { cn } from '@/lib/utils';
 import SEO from '@/components/SEO';
@@ -60,7 +59,6 @@ const Checkout: React.FC = () => {
     return (
       <>
         <SEO title="Checkout" description="Complete your Sickverse order securely." />
-        <CustomCursor />
         <Navigation />
         <main className="min-h-screen bg-background pt-32 pb-20">
           <div className="container mx-auto px-6 text-center">
@@ -77,7 +75,6 @@ const Checkout: React.FC = () => {
   return (
     <>
       <SEO title="Checkout" description="Complete your Sickverse order securely with free shipping over $150." />
-      <CustomCursor />
       <Navigation />
       
       <main className="min-h-screen bg-background pt-28 pb-20">
