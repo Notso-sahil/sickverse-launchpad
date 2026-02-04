@@ -4,7 +4,6 @@ import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import CustomCursor from '@/components/CustomCursor';
 import SEO from '@/components/SEO';
 
 const Privacy: React.FC = () => {
@@ -14,7 +13,6 @@ const Privacy: React.FC = () => {
         title="Privacy Policy"
         description="Learn how Sickverse collects, uses, and protects your personal data. GDPR and CCPA compliant privacy practices."
       />
-      <CustomCursor />
       <Navigation />
       
       <main className="min-h-screen bg-background pt-32 pb-20">
