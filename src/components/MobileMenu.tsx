@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Instagram, Twitter } from 'lucide-react';
-import { springs, containerVariants, menuItemVariants } from '@/lib/animations';
+import { ShoppingBag } from 'lucide-react';
+import { useCart } from '@/contexts/CartContext';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -12,134 +12,72 @@ interface MobileMenuProps {
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/#drop', label: 'Drop' },
-  { href: '/#mission', label: 'Mission' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#drop', label: 'Shop' },
+  { href: '/about', label: 'About' },
 ];
 
 const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onNavClick }) => {
+  const { toggleCart, totalItems } = useCart();
+
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop with blur */}
+          {/* Backdrop */}
           <motion.div
-            className="fixed inset-0 z-[90] bg-background/90 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-[90] bg-background/95 backdrop-blur-sm md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
           />
           
-          {/* Full-screen menu */}
+          {/* Menu */}
           <motion.div
-            className="fixed inset-0 z-[91] flex flex-col md:hidden overflow-hidden"
+            className="fixed inset-0 z-[91] flex flex-col md:hidden pt-20"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            {/* Background decorative elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {/* Large SICK watermark */}
-              <motion.span
-                className="absolute -right-10 top-1/4 text-[20vw] font-black text-sick/5 select-none"
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.8 }}
-              >
-                SICK
-              </motion.span>
-              
-              {/* Gradient orb */}
-              <motion.div
-                className="absolute -bottom-32 -left-32 w-64 h-64 rounded-full bg-sick/10 blur-3xl"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2, ...springs.smooth }}
-              />
-            </div>
-
             {/* Navigation Links */}
-            <motion.nav
-              className="flex-1 flex flex-col justify-center px-8 pt-20"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-            >
+            <nav className="flex-1 flex flex-col justify-center px-6">
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.label}
-                  variants={menuItemVariants}
-                  custom={index}
-                  className="py-4"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="py-3"
                 >
                   <Link
                     to={link.href}
                     onClick={() => onNavClick(link.href)}
-                    className="group flex items-center gap-4"
+                    className="text-3xl font-semibold text-foreground hover:text-sick transition-colors"
                   >
-                    {/* Index number */}
-                    <span className="text-sm font-mono text-sick/60 w-8">
-                      0{index + 1}
-                    </span>
-                    
-                    {/* Link text */}
-                    <span className="text-5xl sm:text-6xl font-black uppercase tracking-tighter text-foreground group-hover:text-sick transition-colors duration-300">
-                      {link.label}
-                    </span>
-                    
-                    {/* Animated line */}
-                    <motion.span
-                      className="flex-1 h-px bg-gradient-to-r from-sick/40 to-transparent origin-left"
-                      initial={{ scaleX: 0 }}
-                      whileHover={{ scaleX: 1 }}
-                      transition={{ duration: 0.4 }}
-                    />
+                    {link.label}
                   </Link>
                 </motion.div>
               ))}
-            </motion.nav>
+            </nav>
 
             {/* Bottom section */}
             <motion.div
-              className="px-8 pb-12 space-y-8"
+              className="px-6 pb-10"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.3 }}
             >
-              {/* Cart button - large touch target */}
               <button 
-                className="w-full py-5 flex items-center justify-center gap-3 bg-sick text-primary-foreground font-semibold uppercase tracking-wider active:scale-98 transition-transform"
-                onClick={onClose}
+                className="w-full py-4 flex items-center justify-center gap-2 bg-foreground text-background font-medium text-sm active:scale-98 transition-transform"
+                onClick={() => {
+                  onClose();
+                  toggleCart();
+                }}
               >
-                <ShoppingBag className="w-5 h-5" />
-                <span>View Cart (0)</span>
+                <ShoppingBag className="w-4 h-4" />
+                <span>Cart ({totalItems})</span>
               </button>
-              
-              {/* Social links */}
-              <div className="flex items-center justify-center gap-8">
-                <a 
-                  href="#" 
-                  className="p-4 text-muted-foreground hover:text-sick transition-colors"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="w-6 h-6" />
-                </a>
-                <a 
-                  href="#" 
-                  className="p-4 text-muted-foreground hover:text-sick transition-colors"
-                  aria-label="Twitter"
-                >
-                  <Twitter className="w-6 h-6" />
-                </a>
-              </div>
-              
-              {/* Tagline */}
-              <p className="text-center text-xs text-muted-foreground uppercase tracking-widest">
-                Be Sick. Be Different.
-              </p>
             </motion.div>
           </motion.div>
         </>
