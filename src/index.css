@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import '@fontsource/inter/300.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
@@ -10,131 +9,98 @@
 @import '@fontsource/inter/800.css';
 @import '@fontsource/inter/900.css';
 
-/* SICKVERSE Design System
-   Minimal, elegant aesthetic with refined accent
-*/
+/* SICKVERSE Design System - Street Aesthetic */
 
 @layer base {
   :root {
-    /* Light Mode - Clean, minimal */
-    --background: 0 0% 99%;
-    --foreground: 0 0% 8%;
+    /* Light Mode */
+    --background: 60 10% 96%;
+    --foreground: 0 0% 6%;
     
-    /* Refined Accent */
-    --accent-sick: 168 70% 38%;
-    --accent-sick-glow: 168 60% 45%;
+    /* Accent - Electric */
+    --accent-sick: 165 100% 40%;
+    --accent-sick-glow: 165 100% 50%;
     
-    /* Surface hierarchy */
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 8%;
+    /* Surfaces */
+    --card: 60 10% 94%;
+    --card-foreground: 0 0% 6%;
+    --popover: 60 10% 98%;
+    --popover-foreground: 0 0% 6%;
     
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
-    
-    /* Primary uses the accent */
-    --primary: 168 70% 38%;
+    --primary: 165 100% 40%;
     --primary-foreground: 0 0% 100%;
     
-    /* Secondary - subtle surfaces */
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 30%;
+    --secondary: 60 5% 90%;
+    --secondary-foreground: 0 0% 20%;
     
-    /* Muted elements */
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 60 5% 88%;
+    --muted-foreground: 0 0% 40%;
     
-    /* Accent mirrors primary */
-    --accent: 168 70% 38%;
+    --accent: 165 100% 40%;
     --accent-foreground: 0 0% 100%;
     
-    /* System colors */
-    --destructive: 0 65% 50%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 168 70% 38%;
+    --border: 60 5% 85%;
+    --input: 60 5% 85%;
+    --ring: 165 100% 40%;
     
-    --radius: 0.375rem;
+    --radius: 0px;
     
-    /* Sidebar */
-    --sidebar-background: 0 0% 99%;
-    --sidebar-foreground: 0 0% 8%;
-    --sidebar-primary: 168 70% 38%;
+    --sidebar-background: 60 10% 96%;
+    --sidebar-foreground: 0 0% 6%;
+    --sidebar-primary: 165 100% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 96%;
-    --sidebar-accent-foreground: 0 0% 8%;
-    --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 168 70% 38%;
+    --sidebar-accent: 60 5% 90%;
+    --sidebar-accent-foreground: 0 0% 6%;
+    --sidebar-border: 60 5% 85%;
+    --sidebar-ring: 165 100% 40%;
     
-    /* Custom tokens */
-    --gradient-sick: linear-gradient(135deg, hsl(168 70% 38%), hsl(168 60% 45%));
-    --gradient-dark: linear-gradient(180deg, hsl(0 0% 99%), hsl(0 0% 96%));
-    --glow-sick: 0 4px 20px hsl(168 70% 38% / 0.15);
-    --glow-sick-intense: 0 8px 40px hsl(168 70% 38% / 0.25);
-    
-    /* Typography */
     --font-display: 'Inter', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
-    
-    /* Spacing */
-    --space-section: 6rem;
-    --space-element: 1.5rem;
   }
 
   .dark {
-    /* Dark Mode - Elegant, refined */
+    /* Dark Mode - Street Night */
     --background: 0 0% 4%;
-    --foreground: 0 0% 96%;
+    --foreground: 0 0% 95%;
     
-    /* Refined Accent */
-    --accent-sick: 168 65% 48%;
-    --accent-sick-glow: 168 55% 55%;
+    --accent-sick: 165 100% 50%;
+    --accent-sick-glow: 165 100% 60%;
     
-    /* Surface hierarchy */
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 96%;
-    
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
     --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 96%;
+    --popover-foreground: 0 0% 95%;
     
-    /* Primary */
-    --primary: 168 65% 48%;
+    --primary: 165 100% 50%;
     --primary-foreground: 0 0% 4%;
     
-    /* Secondary */
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 75%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 70%;
     
-    /* Muted */
-    --muted: 0 0% 12%;
+    --muted: 0 0% 15%;
     --muted-foreground: 0 0% 50%;
     
-    /* Accent */
-    --accent: 168 65% 48%;
+    --accent: 165 100% 50%;
     --accent-foreground: 0 0% 4%;
     
-    /* System */
-    --destructive: 0 65% 50%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 0 0% 14%;
-    --input: 0 0% 14%;
-    --ring: 168 65% 48%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 165 100% 50%;
     
-    /* Sidebar */
     --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 168 65% 48%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 165 100% 50%;
     --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 0 0% 14%;
-    --sidebar-ring: 168 65% 48%;
-    
-    /* Custom tokens */
-    --glow-sick: 0 4px 30px hsl(168 65% 48% / 0.2);
-    --glow-sick-intense: 0 8px 50px hsl(168 65% 48% / 0.35);
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 165 100% 50%;
   }
 }
 
@@ -146,71 +112,65 @@
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
   
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.3s, color 0.3s;
   }
   
-  /* Custom selection color */
   ::selection {
-    background: hsl(var(--accent-sick) / 0.2);
+    background: hsl(var(--accent-sick) / 0.3);
     color: hsl(var(--foreground));
   }
 }
 
 @layer components {
-  /* Elegant heading styles */
+  /* Street typography */
   .heading-hero {
-    @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.95];
+    @apply text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.9] uppercase;
   }
   
   .heading-section {
-    @apply text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight;
+    @apply text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[0.95] uppercase;
   }
   
   .heading-card {
-    @apply text-lg md:text-xl font-medium tracking-tight;
+    @apply text-lg md:text-xl font-bold tracking-tight uppercase;
   }
   
-  /* Body text variants */
   .text-body {
     @apply text-base font-normal leading-relaxed text-muted-foreground;
   }
   
   .text-label {
-    @apply text-xs font-medium tracking-widest uppercase text-muted-foreground;
+    @apply text-[10px] font-bold tracking-[0.25em] uppercase text-muted-foreground;
   }
   
-  /* Subtle quote styling */
+  /* Street quote marks */
   .quote-marks::before {
-    content: '';
+    content: '"';
+    @apply text-sick;
   }
   .quote-marks::after {
-    content: '';
+    content: '"';
+    @apply text-sick;
   }
   
-  /* Glass effect for nav */
+  /* Glass nav */
   .glass {
     @apply backdrop-blur-xl bg-background/80 border border-border/50;
   }
   
-  /* Subtle glow effect */
+  /* Glow effects */
   .glow-sick {
-    box-shadow: var(--glow-sick);
+    box-shadow: 0 0 30px hsl(var(--accent-sick) / 0.3);
   }
   
-  .glow-sick-intense {
-    box-shadow: var(--glow-sick-intense);
-  }
-  
-  /* Text gradient */
   .text-gradient-sick {
-    background: var(--gradient-sick);
+    background: linear-gradient(135deg, hsl(var(--accent-sick)), hsl(var(--accent-sick-glow)));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -218,16 +178,10 @@
 }
 
 @layer utilities {
-  /* Smooth transitions */
   .transition-smooth {
     @apply transition-all duration-300 ease-out;
   }
   
-  .transition-fast {
-    @apply transition-all duration-200 ease-out;
-  }
-  
-  /* Hide scrollbar */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -236,25 +190,18 @@
     display: none;
   }
   
-  /* Touch optimization */
   .touch-manipulation {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   
-  /* Safe area padding */
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .safe-x {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
   
-  /* Active scale */
   .active\:scale-98:active {
     transform: scale(0.98);
   }
