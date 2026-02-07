@@ -11,82 +11,130 @@
 @import '@fontsource/inter/900.css';
 
 /* SICKVERSE Design System
-   Brutalist-minimalist aesthetic with toxic accent
-   All colors in HSL for consistency
+   Minimal, elegant aesthetic with refined accent
 */
 
 @layer base {
   :root {
-    /* Core Brand Colors */
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    /* Light Mode - Clean, minimal */
+    --background: 0 0% 99%;
+    --foreground: 0 0% 8%;
     
-    /* Toxic Cyan Accent - The "Sick" color */
-    --accent-sick: 168 100% 48%;
-    --accent-sick-glow: 168 100% 60%;
+    /* Refined Accent */
+    --accent-sick: 168 70% 38%;
+    --accent-sick-glow: 168 60% 45%;
     
     /* Surface hierarchy */
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 8%;
     
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
     
-    /* Primary uses the sick accent */
-    --primary: 168 100% 48%;
-    --primary-foreground: 0 0% 4%;
+    /* Primary uses the accent */
+    --primary: 168 70% 38%;
+    --primary-foreground: 0 0% 100%;
     
-    /* Secondary - muted surfaces */
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 85%;
+    /* Secondary - subtle surfaces */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 30%;
     
     /* Muted elements */
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 55%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
     
-    /* Accent mirrors primary for consistency */
-    --accent: 168 100% 48%;
-    --accent-foreground: 0 0% 4%;
+    /* Accent mirrors primary */
+    --accent: 168 70% 38%;
+    --accent-foreground: 0 0% 100%;
     
     /* System colors */
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
     
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 168 100% 48%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 168 70% 38%;
     
-    --radius: 0.25rem;
+    --radius: 0.375rem;
     
-    /* Sidebar - matching dark theme */
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 168 100% 48%;
-    --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 168 100% 48%;
+    /* Sidebar */
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 168 70% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 168 70% 38%;
     
-    /* Custom Sickverse tokens */
-    --gradient-sick: linear-gradient(135deg, hsl(168 100% 48%), hsl(180 100% 40%));
-    --gradient-dark: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 2%));
-    --glow-sick: 0 0 40px hsl(168 100% 48% / 0.4);
-    --glow-sick-intense: 0 0 80px hsl(168 100% 48% / 0.6);
+    /* Custom tokens */
+    --gradient-sick: linear-gradient(135deg, hsl(168 70% 38%), hsl(168 60% 45%));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 99%), hsl(0 0% 96%));
+    --glow-sick: 0 4px 20px hsl(168 70% 38% / 0.15);
+    --glow-sick-intense: 0 8px 40px hsl(168 70% 38% / 0.25);
     
-    /* Typography scale */
+    /* Typography */
     --font-display: 'Inter', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
     
-    /* Spacing rhythm */
-    --space-section: 8rem;
-    --space-element: 2rem;
+    /* Spacing */
+    --space-section: 6rem;
+    --space-element: 1.5rem;
   }
 
-  /* Dark mode is the default and only mode for Sickverse */
   .dark {
+    /* Dark Mode - Elegant, refined */
     --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    --foreground: 0 0% 96%;
+    
+    /* Refined Accent */
+    --accent-sick: 168 65% 48%;
+    --accent-sick-glow: 168 55% 55%;
+    
+    /* Surface hierarchy */
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 96%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    
+    /* Primary */
+    --primary: 168 65% 48%;
+    --primary-foreground: 0 0% 4%;
+    
+    /* Secondary */
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 75%;
+    
+    /* Muted */
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+    
+    /* Accent */
+    --accent: 168 65% 48%;
+    --accent-foreground: 0 0% 4%;
+    
+    /* System */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 168 65% 48%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 168 65% 48%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 168 65% 48%;
+    
+    /* Custom tokens */
+    --glow-sick: 0 4px 30px hsl(168 65% 48% / 0.2);
+    --glow-sick-intense: 0 8px 50px hsl(168 65% 48% / 0.35);
   }
 }
 
@@ -105,55 +153,53 @@
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
   
   /* Custom selection color */
   ::selection {
-    background: hsl(var(--accent-sick) / 0.3);
+    background: hsl(var(--accent-sick) / 0.2);
     color: hsl(var(--foreground));
   }
 }
 
 @layer components {
-  /* Brutalist heading styles */
+  /* Elegant heading styles */
   .heading-hero {
-    @apply text-7xl md:text-9xl lg:text-[12rem] font-black tracking-tighter leading-none;
-    text-transform: uppercase;
+    @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.95];
   }
   
   .heading-section {
-    @apply text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-none;
-    text-transform: uppercase;
+    @apply text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight;
   }
   
   .heading-card {
-    @apply text-xl md:text-2xl font-bold tracking-tight;
-    text-transform: uppercase;
+    @apply text-lg md:text-xl font-medium tracking-tight;
   }
   
   /* Body text variants */
   .text-body {
-    @apply text-base md:text-lg font-light leading-relaxed text-muted-foreground;
+    @apply text-base font-normal leading-relaxed text-muted-foreground;
   }
   
   .text-label {
-    @apply text-xs font-medium tracking-[0.2em] uppercase text-muted-foreground;
+    @apply text-xs font-medium tracking-widest uppercase text-muted-foreground;
   }
   
-  /* Brutalist quote marks - Virgil Abloh style */
+  /* Subtle quote styling */
   .quote-marks::before {
-    content: '"';
+    content: '';
   }
   .quote-marks::after {
-    content: '"';
+    content: '';
   }
   
-  /* Glassmorphism for nav */
+  /* Glass effect for nav */
   .glass {
-    @apply backdrop-blur-xl bg-background/60 border border-border/50;
+    @apply backdrop-blur-xl bg-background/80 border border-border/50;
   }
   
-  /* Sick glow effect */
+  /* Subtle glow effect */
   .glow-sick {
     box-shadow: var(--glow-sick);
   }
@@ -162,7 +208,7 @@
     box-shadow: var(--glow-sick-intense);
   }
   
-  /* Text gradient for accent text */
+  /* Text gradient */
   .text-gradient-sick {
     background: var(--gradient-sick);
     -webkit-background-clip: text;
@@ -172,21 +218,16 @@
 }
 
 @layer utilities {
-  /* Custom cursor states */
-  .cursor-magnetic {
-    cursor: none;
-  }
-  
   /* Smooth transitions */
   .transition-smooth {
-    @apply transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)];
+    @apply transition-all duration-300 ease-out;
   }
   
   .transition-fast {
-    @apply transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)];
+    @apply transition-all duration-200 ease-out;
   }
   
-  /* Hide scrollbar but keep functionality */
+  /* Hide scrollbar */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -201,7 +242,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   
-  /* Safe area padding for notched devices */
+  /* Safe area padding */
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
@@ -213,15 +254,8 @@
     padding-right: env(safe-area-inset-right);
   }
   
-  /* Active scale for mobile buttons */
+  /* Active scale */
   .active\:scale-98:active {
     transform: scale(0.98);
-  }
-  
-  /* Extra small breakpoint for smaller phones */
-  @media (min-width: 375px) {
-    .xs\:grid-cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 }
